@@ -10,11 +10,11 @@ interface PhotoCardProps {
 
 function PhotoCard({ title, description, svgContent }: PhotoCardProps) {
   return (
-    <div className="rounded-2xl overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-2.5 hover:shadow-2xl relative h-80">
+    <div className="rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-4 relative h-52 sm:h-72 lg:h-80 border border-gray-200">
       <div className="w-full h-full">{svgContent}</div>
-      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/80 to-transparent p-6 text-white">
-        <h3 className="text-xl font-bold mb-1">{title}</h3>
-        <p className="text-sm opacity-90">{description}</p>
+      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/60 to-transparent p-6 sm:p-8 text-white">
+        <h3 className="text-base sm:text-xl font-bold mb-2">{title}</h3>
+        <p className="text-sm sm:text-base opacity-95">{description}</p>
       </div>
     </div>
   );
@@ -140,43 +140,45 @@ function AssemblySVG() {
 
 export default function StudentLife() {
   return (
-    <section id="life" className="py-24 px-4 lg:px-8 max-w-7xl mx-auto">
-      <SectionTitle
-        title="Student Life & Culture"
-        subtitle="Beyond academics - developing well-rounded, confident leaders"
-      />
+    <section id="life" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+      <div className="max-w-7xl mx-auto">
+        <SectionTitle
+          title="Student Life & Culture"
+          subtitle="Beyond academics - developing well-rounded, confident leaders"
+        />
 
-      {/* Photo Gallery */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-        {STUDENT_ACTIVITIES.map((activity, index) => {
-          const svgMap: { [key: string]: React.ReactNode } = {
-            classroom: <ClassroomSVG />,
-            football: <FootballSVG />,
-            chess: <ChessSVG />,
-            assembly: <AssemblySVG />,
-          };
+        {/* Photo Gallery */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12 sm:mb-16">
+          {STUDENT_ACTIVITIES.map((activity) => {
+            const svgMap: { [key: string]: React.ReactNode } = {
+              classroom: <ClassroomSVG />,
+              football: <FootballSVG />,
+              chess: <ChessSVG />,
+              assembly: <AssemblySVG />,
+            };
 
-          return (
-            <PhotoCard
-              key={activity.id}
-              title={activity.title}
-              description={activity.description}
-              svgContent={svgMap[activity.id]}
+            return (
+              <PhotoCard
+                key={activity.id}
+                title={activity.title}
+                description={activity.description}
+                svgContent={svgMap[activity.id]}
+              />
+            );
+          })}
+        </div>
+
+        {/* Student Life Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mt-8 sm:mt-12">
+          {STUDENT_LIFE_CARDS.map((card) => (
+            <Card
+              key={card.id}
+              icon={card.icon}
+              title={card.title}
+              description={card.description}
             />
-          );
-        })}
-      </div>
-
-      {/* Student Life Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mt-8">
-        {STUDENT_LIFE_CARDS.map((card) => (
-          <Card
-            key={card.id}
-            icon={card.icon}
-            title={card.title}
-            description={card.description}
-          />
-        ))}
+          ))}
+        </div>
       </div>
     </section>
   );

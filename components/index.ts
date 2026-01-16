@@ -1,6 +1,7 @@
 // Export all components for convenient imports
 export { default as Navbar } from './common/Navbar';
 export { default as Card } from './common/Card';
+export { default as Button } from './common/Button';
 export { default as EagleSVG } from './common/EagleSVG';
 
 export { default as Hero } from './sections/Hero';
