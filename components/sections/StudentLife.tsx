@@ -140,7 +140,7 @@ function AssemblySVG() {
 
 export default function StudentLife() {
   return (
-    <section id="life" className="py-16 sm:py-20 lg:py-24 px-4 sm:px-6 lg:px-8 bg-white">
+    <section id="life" className="py-20 sm:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 bg-gradient-to-b from-white via-amber-50/30 to-white">
       <div className="max-w-7xl mx-auto">
         <SectionTitle
           title="Student Life & Culture"
@@ -148,7 +148,7 @@ export default function StudentLife() {
         />
 
         {/* Photo Gallery */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12 sm:mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 mb-16 sm:mb-20 lg:mb-24">
           {STUDENT_ACTIVITIES.map((activity) => {
             const svgMap: { [key: string]: React.ReactNode } = {
               classroom: <ClassroomSVG />,
@@ -169,7 +169,7 @@ export default function StudentLife() {
         </div>
 
         {/* Student Life Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 mt-8 sm:mt-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 lg:gap-12">
           {STUDENT_LIFE_CARDS.map((card) => (
             <Card
               key={card.id}

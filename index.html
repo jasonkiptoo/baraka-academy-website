@@ -3,46 +3,49 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Baraka Academy - Soaring High in Education | Baringo County</title>
-    <meta name="description" content="Baraka Academy offers world-class primary education in Baringo County, Kenya. CBC curriculum, Christian values, and holistic student development.">
+    <title>Baraka Academy Kasiryo - Soaring High in Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Petrona:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        * {
-            /* margin: 0;
-            padding: 0;
-            box-sizing: border-box; */
+        :root {
+            --primary-green: #00b359;
+            --primary-red: #e63946;
+            --deep-navy: #1a2332;
+            --warm-cream: #fef9f3;
+            --accent-gold: #f4a259;
+            --text-dark: #2b2d42;
+            --text-light: #8d99ae;
+            --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.15);
+            --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.1);
         }
 
-        :root {
-            --primary-red: #8B0000;
-            --primary-grey: #505050;
-            --blue-check: #4169E1;
-            --primary-gold: #D4A574;
-            --warm-white: #FAF7F2;
-            --text-dark: #2C2C2C;
-            --text-gray: #5A5A5A;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
 
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
+            font-family: 'DM Sans', sans-serif;
             color: var(--text-dark);
+            background: var(--warm-cream);
             overflow-x: hidden;
         }
 
         /* Navigation */
-        nav {
+        .navbar {
             position: fixed;
-            top: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            top: 0;
             z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
             transition: all 0.3s ease;
         }
 
-        nav.scrolled {
-            box-shadow: 0 4px 30px rgba(0,0,0,0.12);
+        .navbar.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: var(--shadow-md);
         }
 
         .nav-container {
@@ -54,37 +57,64 @@
             padding: 1rem 2rem;
         }
 
-        .logo {
+        .logo-section {
             display: flex;
             align-items: center;
             gap: 1rem;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--primary-red);
         }
 
-        .eagle-icon {
-            width: 50px;
-            height: 50px;
-            fill: var(--primary-gold);
+        .logo-circle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-green), #00e676);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-md);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-circle svg {
+            width: 35px;
+            height: 35px;
+            fill: white;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .logo-text h1 {
+            font-family: 'Petrona', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+            line-height: 1.2;
+        }
+
+        .logo-text p {
+            font-size: 0.75rem;
+            color: var(--primary-red);
+            font-weight: 600;
+            letter-spacing: 0.5px;
         }
 
         .nav-links {
             display: flex;
-            gap: 2.5rem;
             list-style: none;
+            gap: 2rem;
+            align-items: center;
         }
 
         .nav-links a {
-            color: var(--text-dark);
             text-decoration: none;
+            color: var(--text-dark);
             font-weight: 500;
-            transition: color 0.3s ease;
+            font-size: 0.95rem;
             position: relative;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-red);
+            transition: color 0.3s ease;
         }
 
         .nav-links a::after {
@@ -94,8 +124,12 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--primary-gold);
+            background: var(--primary-green);
             transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-green);
         }
 
         .nav-links a:hover::after {
@@ -103,45 +137,76 @@
         }
 
         .cta-button {
-            background: linear-gradient(135deg, var(--primary-red), #a00000);
-            color: white;
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
+            background: linear-gradient(135deg, var(--primary-red), #ff6b6b);
+            color: white !important;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
             font-weight: 600;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 15px rgba(139, 0, 0, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-button::after {
+            display: none;
         }
 
         .cta-button:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(139, 0, 0, 0.4);
+            box-shadow: 0 10px 25px rgba(230, 57, 70, 0.3);
         }
 
-        /* linear-gradient(135deg, rgba(139, 0, 0, 0.75), rgba(80, 80, 80, 0.65)), */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--deep-navy);
+            transition: all 0.3s ease;
+        }
+
         /* Hero Section */
         .hero {
-            height: 100vh;
-            width: 100%;
-            background: linear-gradient(120deg, rgba(247, 161, 161, 0.75), rgba(80, 80, 80, 0.65)),
-                        url('https://www.kenyanews.go.ke/wp-content/uploads/2022/03/akf-kenya-905241-1200x630.jpg');
-            background-size: cover;
-            background-position: center;
-            /* background-attachment: fixed; */
+            min-height: 100vh;
             display: flex;
             align-items: center;
-            justify-content: center;
+            padding-top: 100px;
             position: relative;
-            margin: 0;
-            /* padding: 80px 0 0 0; */
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(0, 179, 89, 0.85) 0%, rgba(26, 35, 50, 0.9) 100%),
+                        url('https://images.unsplash.com/photo-1497375628887-7b89f85a8ef5?w=1920&q=90') center/cover no-repeat;
+            background-attachment: fixed;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(0, 230, 118, 0.2) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+            text-align: center;
         }
 
         .hero-content {
-            text-align: center;
-            color: white;
             max-width: 900px;
-            padding: 2rem;
-            animation: fadeInUp 1s ease;
+            margin: 0 auto;
+            animation: fadeInUp 1s ease-out;
         }
 
         @keyframes fadeInUp {
@@ -155,913 +220,1404 @@
             }
         }
 
-        .hero h1 {
-            font-size: 4rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            line-height: 1.2;
-            text-shadow: 2px 4px 8px rgba(0,0,0,0.3);
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.6rem 1.8rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary-green);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+            backdrop-filter: blur(10px);
+            animation: slideDown 1s ease-out 0.2s both;
         }
 
-        .hero .motto {
-            font-size: 2.8rem;
-            color: var(--primary-gold);
-            margin-bottom: 1rem;
-            font-style: italic;
-            font-family: cursive;
-            text-shadow: 1px 2px 4px rgba(0,0,0,0.3);
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h2 {
+            font-family: 'Petrona', serif;
+            font-size: 4.5rem;
+            line-height: 1.15;
+            color: white;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5),
+                         0 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero h2 .highlight {
+            color: #ffeb3b;
+            position: relative;
+            display: inline-block;
+            text-shadow: 0 0 30px rgba(255, 235, 59, 0.5),
+                         0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero h2 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 15px;
+            background: rgba(255, 235, 59, 0.3);
+            z-index: -1;
+            border-radius: 5px;
         }
 
         .hero p {
             font-size: 1.3rem;
-            margin-bottom: 2.5rem;
-            line-height: 1.8;
-            text-shadow: 1px 2px 4px rgba(0,0,0,0.3);
+            line-height: 1.9;
+            color: rgba(255, 255, 255, 0.95);
+            margin-bottom: 3rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            animation: fadeInUp 1s ease-out 0.4s both;
         }
 
         .hero-buttons {
             display: flex;
             gap: 1.5rem;
-            justify-content: center;
             flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 1s ease-out 0.5s both;
         }
 
-        .btn-primary, .btn-secondary {
-            padding: 1.2rem 3rem;
-            border-radius: 50px;
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border-radius: 35px;
+            font-weight: 600;
             text-decoration: none;
-            font-weight: 700;
-            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
             transition: all 0.3s ease;
-            display: inline-block;
+            border: none;
+            cursor: pointer;
+            font-size: 1.05rem;
         }
 
         .btn-primary {
-            background: var(--primary-gold);
-            color: var(--primary-red);
-            box-shadow: 0 6px 25px rgba(212, 165, 116, 0.4);
+            background: linear-gradient(135deg, #ffeb3b, #ffc107);
+            color: var(--deep-navy);
+            box-shadow: 0 10px 40px rgba(255, 235, 59, 0.4);
         }
 
         .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(212, 165, 116, 0.6);
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(255, 235, 59, 0.6);
         }
 
         .btn-secondary {
-            background: rgba(255, 255, 255, 0.15);
-            color: white;
-            border: 2px solid white;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--deep-navy);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
             backdrop-filter: blur(10px);
         }
 
         .btn-secondary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
             background: white;
-            color: var(--primary-red);
         }
 
-        /* Section Styles */
-        section {
-            padding: 6rem 2rem;
+        /* Floating Stats Cards */
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 4rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .floating-stat {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.8rem 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+            animation: floatCard 3s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .floating-stat:nth-child(1) { animation-delay: 0s; }
+        .floating-stat:nth-child(2) { animation-delay: 0.5s; }
+        .floating-stat:nth-child(3) { animation-delay: 1s; }
+
+        .stat-card {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-green), #00e676);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .stat-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--deep-navy);
+        }
+
+        .stat-info p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* About Section */
+        .about {
+            padding: 8rem 2rem;
+            background: white;
+        }
+
+        .section-container {
             max-width: 1400px;
             margin: 0 auto;
         }
 
-        .section-title {
+        .section-header {
             text-align: center;
             margin-bottom: 4rem;
         }
 
-        .section-title h2 {
-            font-size: 3rem;
-            color: var(--primary-red);
+        .section-badge {
+            display: inline-block;
+            background: rgba(0, 179, 89, 0.1);
+            color: var(--primary-green);
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
             margin-bottom: 1rem;
-            font-weight: 800;
         }
 
-        .section-title .subtitle {
-            font-size: 1.2rem;
-            color: var(--text-gray);
+        .section-header h2 {
+            font-family: 'Petrona', serif;
+            font-size: 2.5rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: var(--text-light);
             max-width: 700px;
             margin: 0 auto;
+            line-height: 1.8;
         }
 
-        /* About Section */
-        .about-grid {
+        .about-content {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 3rem;
-            margin-top: 3rem;
-        }
-
-        .about-card {
-            background: var(--warm-white);
-            padding: 2.5rem;
-            border-radius: 20px;
-            transition: all 0.3s ease;
-            border: 2px solid transparent;
-        }
-
-        .about-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--primary-gold);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-        }
-
-        .about-card h3 {
-            color: var(--primary-red);
-            font-size: 1.6rem;
-            margin-bottom: 1rem;
-            display: flex;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
             align-items: center;
-            gap: 0.5rem;
         }
 
-        .icon {
-            font-size: 2rem;
-        }
-
-        /* Academic Excellence */
-        .academic-features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
-        }
-
-        .feature-box {
-            background: linear-gradient(135deg, var(--primary-red), #a00000);
-            color: white;
-            padding: 2.5rem;
-            border-radius: 20px;
-            text-align: center;
-            transition: all 0.3s ease;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .feature-box::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            right: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
-            transition: all 0.5s ease;
-        }
-
-        .feature-box:hover::before {
-            top: -60%;
-            right: -60%;
-        }
-
-        .feature-box:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 20px 40px rgba(139, 0, 0, 0.3);
-        }
-
-        .feature-box h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-        }
-
-        /* Why Choose Section */
-        .why-choose {
-            background: var(--warm-white);
-        }
-
-        .benefits-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2.5rem;
-            margin-top: 3rem;
-        }
-
-        .benefit-item {
-            text-align: center;
-            padding: 2rem;
-            transition: all 0.3s ease;
-        }
-
-        .benefit-item:hover {
-            transform: scale(1.05);
-        }
-
-        .benefit-icon {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-        }
-
-        .benefit-item h3 {
-            color: var(--primary-red);
-            margin-bottom: 0.5rem;
-            font-size: 1.4rem;
-        }
-
-        /* Testimonials */
-        .testimonial-slider {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2.5rem;
-            margin-top: 3rem;
-        }
-
-        .testimonial-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            position: relative;
-            transition: all 0.3s ease;
-        }
-
-        .testimonial-card:hover {
-            box-shadow: 0 15px 50px rgba(0,0,0,0.15);
-            transform: translateY(-5px);
-        }
-
-        .testimonial-card::before {
-            content: '"';
-            font-size: 6rem;
-            color: var(--primary-gold);
-            opacity: 0.2;
-            position: absolute;
-            top: 1rem;
-            left: 1.5rem;
-            font-family: Georgia, serif;
-        }
-
-        .testimonial-text {
-            font-style: italic;
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--deep-navy);
             margin-bottom: 1.5rem;
-            position: relative;
-            z-index: 1;
         }
 
-        .testimonial-author {
-            font-weight: 700;
-            color: var(--primary-red);
+        .about-text p {
+            line-height: 1.8;
+            color: var(--text-light);
+            margin-bottom: 1.5rem;
         }
 
-        .testimonial-role {
-            color: var(--text-gray);
-            font-size: 0.9rem;
-        }
-
-        /* Facilities */
-        .facilities-grid {
+        .values-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-top: 3rem;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
         }
 
-        .facility-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
+        .value-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
         }
 
-        .facility-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
-        }
-
-        .facility-image {
-            height: 200px;
-            background: linear-gradient(135deg, var(--primary-red), var(--primary-grey));
+        .value-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-green), #00e676);
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 4rem;
+            flex-shrink: 0;
         }
 
-        .facility-content {
-            padding: 2rem;
+        .value-icon svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
         }
 
-        .facility-content h3 {
-            color: var(--primary-red);
-            margin-bottom: 0.8rem;
-            font-size: 1.4rem;
+        .value-text h4 {
+            font-size: 1.1rem;
+            color: var(--deep-navy);
+            margin-bottom: 0.3rem;
         }
 
-        /* CTA Section */
-        .cta-section {
-            background: linear-gradient(135deg, var(--primary-red), var(--primary-grey));
-            color: white;
-            text-align: center;
-            padding: 6rem 2rem;
+        .value-text p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        /* Programs Section */
+        .programs {
+            padding: 8rem 2rem;
+            background: var(--warm-cream);
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .program-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow-md);
+            transition: all 0.3s ease;
             position: relative;
             overflow: hidden;
         }
 
-        .cta-section::before {
+        .program-card::before {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><circle cx="100" cy="100" r="150" fill="white" opacity="0.05"/><circle cx="1000" cy="400" r="200" fill="white" opacity="0.05"/><circle cx="600" cy="300" r="100" fill="white" opacity="0.05"/></svg>');
-            background-size: cover;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-green), var(--primary-red));
         }
 
-        .cta-content {
-            position: relative;
-            z-index: 1;
-            max-width: 800px;
-            margin: 0 auto;
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
         }
 
-        .cta-section h2 {
-            font-size: 3rem;
+        .program-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(0, 179, 89, 0.1), rgba(0, 230, 118, 0.1));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             margin-bottom: 1.5rem;
-            font-weight: 800;
         }
 
-        .cta-section p {
-            font-size: 1.3rem;
-            margin-bottom: 2.5rem;
-            opacity: 0.95;
+        .program-icon svg {
+            width: 35px;
+            height: 35px;
+            fill: var(--primary-green);
         }
 
-        /* Footer */
-        footer {
-            background: var(--text-dark);
+        .program-card h3 {
+            font-size: 1.5rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
+        }
+
+        .program-card p {
+            color: var(--text-light);
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+        }
+
+        .program-card .learn-more {
+            color: var(--primary-green);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: gap 0.3s ease;
+        }
+
+        .program-card .learn-more:hover {
+            gap: 1rem;
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--deep-navy), #2b3e50);
             color: white;
-            padding: 4rem 2rem 2rem;
         }
 
-        .footer-content {
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
             max-width: 1400px;
             margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 3rem;
-            margin-bottom: 2rem;
         }
 
-        .footer-section h3 {
-            color: var(--primary-gold);
-            margin-bottom: 1.5rem;
-            font-size: 1.3rem;
-        }
-
-        .footer-section ul {
-            list-style: none;
-        }
-
-        .footer-section ul li {
-            margin-bottom: 0.8rem;
-        }
-
-        .footer-section a {
-            color: rgba(255,255,255,0.8);
-            text-decoration: none;
-            transition: color 0.3s ease;
-        }
-
-        .footer-section a:hover {
-            color: var(--primary-gold);
-        }
-
-        .footer-bottom {
+        .stat-item {
             text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-            color: rgba(255,255,255,0.6);
         }
 
-        /* Photo Gallery */
-        .photo-gallery {
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+            font-family: 'Petrona', serif;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Gallery Section */
+        .gallery {
+            padding: 8rem 2rem;
+            background: white;
+        }
+
+        .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            grid-template-columns: repeat(4, 1fr);
             gap: 1.5rem;
             margin-top: 3rem;
         }
 
-        .photo-card {
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
+        .gallery-item {
             position: relative;
-            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            aspect-ratio: 1;
+            cursor: pointer;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
         }
 
-        .photo-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        .gallery-item:hover {
+            transform: scale(1.05);
         }
 
-        .photo-card img {
+        .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        .photo-overlay {
+        .gallery-item::after {
+            content: '';
             position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
-            padding: 2rem 1.5rem 1.5rem;
-            color: white;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.6), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
         }
 
-        .photo-overlay h3 {
-            font-size: 1.3rem;
+        .gallery-item:hover::after {
+            opacity: 1;
+        }
+
+        .gallery-large {
+            grid-column: span 2;
+            grid-row: span 2;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 8rem 2rem;
+            background: var(--warm-cream);
+        }
+
+        .testimonials-slider {
+            max-width: 1000px;
+            margin: 3rem auto 0;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .quote-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-green), #00e676);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+        }
+
+        .quote-icon svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        .testimonial-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-dark);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-green), #00e676);
+        }
+
+        .author-info h4 {
+            color: var(--deep-navy);
+            font-size: 1.1rem;
             margin-bottom: 0.3rem;
         }
 
-        .photo-overlay p {
+        .author-info p {
+            color: var(--text-light);
             font-size: 0.9rem;
-            opacity: 0.9;
         }
 
-        /* School Activities Grid */
-        .activities-showcase {
+        /* Contact Section */
+        .contact {
+            padding: 8rem 2rem;
+            background: white;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            margin: 0 auto;
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-            margin-top: 3rem;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
         }
 
-        .activity-large {
-            grid-column: span 2;
-            height: 500px;
+        .contact-info h3 {
+            font-size: 2rem;
+            color: var(--deep-navy);
+            margin-bottom: 1rem;
         }
 
-        .activity-small {
-            height: 350px;
+        .contact-info p {
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 2rem;
         }
 
-        @media (max-width: 768px) {
-            .activities-showcase {
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, rgba(0, 179, 89, 0.1), rgba(0, 230, 118, 0.1));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .contact-icon svg {
+            width: 25px;
+            height: 25px;
+            fill: var(--primary-green);
+        }
+
+        .contact-item-text h4 {
+            color: var(--deep-navy);
+            font-size: 1rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item-text p {
+            color: var(--text-light);
+            margin: 0;
+        }
+
+        .contact-form {
+            background: var(--warm-cream);
+            padding: 2.5rem;
+            border-radius: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: var(--deep-navy);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            background: white;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-green);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, var(--primary-green), #00e676);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 179, 89, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--deep-navy);
+            color: white;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-about h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: var(--primary-green);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 1024px) {
+            .about-content,
+            .contact-container {
                 grid-template-columns: 1fr;
+                gap: 3rem;
             }
-            
-            .activity-large {
-                grid-column: span 1;
-                height: 400px;
+
+            .programs-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero h2 {
+                font-size: 3.5rem;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                align-items: center;
             }
         }
+
         @media (max-width: 768px) {
             .nav-links {
                 display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: var(--shadow-lg);
             }
 
-            .hero h1 {
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .hero {
+                background-attachment: scroll;
+            }
+
+            .hero h2 {
                 font-size: 2.5rem;
-            }
-
-            .hero .motto {
-                font-size: 1.3rem;
             }
 
             .hero p {
                 font-size: 1.1rem;
             }
 
-            .section-title h2 {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .hero-stats {
+                gap: 1rem;
+            }
+
+            .floating-stat {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .programs-grid,
+            .stats-grid,
+            .gallery-grid,
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+
+            .section-header h2 {
                 font-size: 2rem;
             }
 
-            .hero-buttons {
-                flex-direction: column;
-            }
-
-            .btn-primary, .btn-secondary {
-                width: 100%;
-                text-align: center;
+            .values-grid {
+                grid-template-columns: 1fr;
             }
         }
 
-        /* Smooth Scroll */
-        html {
-            scroll-behavior: smooth;
+        /* Utility Classes */
+        .text-center {
+            text-align: center;
+        }
+
+        .mt-4 {
+            margin-top: 2rem;
+        }
+
+        .mb-4 {
+            margin-bottom: 2rem;
         }
     </style>
 </head>
 <body>
     <!-- Navigation -->
-    <nav id="navbar">
+    <nav class="navbar">
         <div class="nav-container">
-            <div class="logo">
-                <svg class="eagle-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M50 10 L65 30 Q70 35 75 40 L80 50 Q85 55 80 60 L70 70 Q65 75 60 70 L55 65 L50 85 L45 65 L40 70 Q35 75 30 70 L20 60 Q15 55 20 50 L25 40 Q30 35 35 30 Z" fill="currentColor"/>
-                    <circle cx="45" cy="25" r="2" fill="white"/>
-                    <circle cx="55" cy="25" r="2" fill="white"/>
-                </svg>
-                <span>Baraka Academy</span>
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4M10,6L6,10L10,14L10,11H14V14L18,10L14,6V9H10V6Z"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>Baraka Academy</h1>
+                    <p>SOARING HIGH</p>
+                </div>
             </div>
             <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
                 <li><a href="#about">About</a></li>
-                <li><a href="#academics">Academics</a></li>
-                <li><a href="#life">Student Life</a></li>
-                <li><a href="#facilities">Facilities</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#gallery">Gallery</a></li>
                 <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact" class="cta-button">Contact Us</a></li>
             </ul>
-            <a href="#enroll" class="cta-button">Enroll Now</a>
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Welcome to Baraka Academy</h1>
-            <p class="motto">Soaring High</p>
-            <p>Empowering young minds in Baringo County through academic excellence, Christian values, and holistic development. Where every child's potential takes flight.</p>
-            <div class="hero-buttons">
-                <a href="#enroll" class="btn-primary">Enroll Your Child</a>
-                <a href="#contact" class="btn-secondary">Book a School Visit</a>
+    <section class="hero" id="home">
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">📍 Baringo County, Kenya</div>
+                <h2>Empowering Young Minds to <span class="highlight">Soar High</span></h2>
+                <p>At Baraka Academy Kasiryo, we believe every child has the potential to soar. Guided by Isaiah 40:31, we nurture excellence, character, and dreams in the heart of Baringo County.</p>
+                <div class="hero-buttons">
+                    <a href="#about" class="btn btn-primary">
+                        Discover More
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/>
+                        </svg>
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        Enroll Today
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4M11,16.5L6.5,12L7.91,10.59L11,13.67L16.59,8.09L18,9.5L11,16.5Z"/>
+                        </svg>
+                    </a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="floating-stat">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>500+</h3>
+                                <p>Students</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-stat">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M16,11.78L20.24,4.45L21.97,5.45L16.74,14.5L10.23,10.75L5.46,19H22V21H2V3H4V17.54L9.5,8L16,11.78Z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>95%</h3>
+                                <p>Success Rate</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="floating-stat">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12,4.5C7,4.5 2.73,7.61 1,12C2.73,16.39 7,19.5 12,19.5C17,19.5 21.27,16.39 23,12C21.27,7.61 17,4.5 12,4.5M12,17C9.24,17 7,14.76 7,12C7,9.24 9.24,7 12,7C14.76,7 17,9.24 17,12C17,14.76 14.76,17 12,17M12,9C10.34,9 9,10.34 9,12C9,13.66 10.34,15 12,15C13.66,15 15,13.66 15,12C15,10.34 13.66,9 12,9Z"/>
+                                </svg>
+                            </div>
+                            <div class="stat-info">
+                                <h3>15+</h3>
+                                <p>Years</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about">
-        <div class="section-title">
-            <h2>About Baraka Academy</h2>
-            <p class="subtitle">Building a foundation of excellence, character, and faith in the heart of Baringo County</p>
-        </div>
-        <div class="about-grid">
-            <div class="about-card">
-                <h3><span class="icon">🎯</span> Our Mission</h3>
-                <p>To provide quality, Christ-centered education that nurtures academic excellence, moral integrity, and leadership skills, preparing students to soar high and make meaningful contributions to society.</p>
+    <section class="about" id="about">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">About Us</div>
+                <h2>Building Character, Shaping Futures</h2>
+                <p>Rooted in faith and excellence, we provide holistic education that prepares students for life's journey.</p>
             </div>
-            <div class="about-card">
-                <h3><span class="icon">👁️</span> Our Vision</h3>
-                <p>To be the leading primary school in Baringo County, recognized for producing well-rounded, confident, and compassionate learners who excel academically and live out Christian values.</p>
-            </div>
-            <div class="about-card">
-                <h3><span class="icon">⭐</span> Core Values</h3>
-                <p>Excellence, Integrity, Discipline, Compassion, Faith, and Community. We instill these values daily, shaping character alongside academic achievement.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Academic Excellence -->
-    <section id="academics" style="background: var(--warm-white);">
-        <div class="section-title">
-            <h2>Academic Excellence</h2>
-            <p class="subtitle">A robust CBC curriculum delivered by qualified, passionate teachers</p>
-        </div>
-        <div class="academic-features">
-            <div class="feature-box">
-                <h3>📚 CBC Curriculum</h3>
-                <p>Comprehensive Competency-Based Curriculum aligned with Kenya's education standards, fostering critical thinking and creativity.</p>
-            </div>
-            <div class="feature-box">
-                <h3>👨‍🏫 Qualified Teachers</h3>
-                <p>TSC-registered, dedicated educators committed to nurturing every child's unique talents and learning style.</p>
-            </div>
-            <div class="feature-box">
-                <h3>👥 Small Class Sizes</h3>
-                <p>Personalized attention with optimal teacher-student ratios, ensuring no child is left behind.</p>
-            </div>
-            <div class="feature-box">
-                <h3>📊 Proven Results</h3>
-                <p>Consistent excellence in national assessments and seamless transitions to top secondary schools.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Student Life -->
-    <section id="life">
-        <div class="section-title">
-            <h2>Student Life & Culture</h2>
-            <p class="subtitle">Beyond academics - developing well-rounded, confident leaders</p>
-        </div>
-        
-        <!-- Photo Gallery of Students -->
-        <div class="photo-gallery">
-            <div class="photo-card">
-                <svg width="100%" height="100%" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Classroom scene with students in red and grey uniforms -->
-                    <rect fill="#FAF7F2" width="400" height="400"/>
-                    <rect fill="#8B6F47" y="300" width="400" height="100"/>
-                    <rect fill="#e8e8e8" x="20" y="20" width="360" height="250" rx="10"/>
-                    <!-- Blackboard -->
-                    <rect fill="#2C2C2C" x="40" y="40" width="320" height="180"/>
-                    <text x="200" y="130" font-size="24" fill="white" text-anchor="middle" font-family="Arial">Excellence</text>
-                    <!-- Students in red uniforms -->
-                    <circle cx="100" cy="320" r="25" fill="#8B0000"/>
-                    <rect x="85" y="345" width="30" height="40" fill="#8B0000" rx="5"/>
-                    <circle cx="180" cy="320" r="25" fill="#8B0000"/>
-                    <rect x="165" y="345" width="30" height="40" fill="#8B0000" rx="5"/>
-                    <circle cx="260" cy="320" r="25" fill="#8B0000"/>
-                    <rect x="245" y="345" width="30" height="40" fill="#8B0000" rx="5"/>
-                    <!-- Girl with checkered skirt -->
-                    <circle cx="340" cy="320" r="25" fill="#8B0000"/>
-                    <path d="M325 345 L355 345 L355 375 L325 375 Z" fill="#4169E1" opacity="0.7"/>
-                    <rect x="327" y="347" width="6" height="26" fill="#505050"/>
-                    <rect x="337" y="347" width="6" height="26" fill="#505050"/>
-                    <rect x="347" y="347" width="6" height="26" fill="#505050"/>
-                </svg>
-                <div class="photo-overlay">
-                    <h3>Excellence in the Classroom</h3>
-                    <p>Students engaged in interactive CBC learning</p>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Our Mission & Vision</h3>
+                    <p>Baraka Academy Kasiryo is committed to providing quality education that transforms lives. Inspired by Isaiah 40:31 - "Those who hope in the Lord will renew their strength. They will soar on wings like eagles" - we empower every child to reach their full potential.</p>
+                    <p>Located in the beautiful Baringo County, we combine academic excellence with moral values, preparing students not just for exams, but for life.</p>
+                    
+                    <div class="values-grid">
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12,2L1,21H23M12,6L19.53,19H4.47M11,10V14H13V10M11,16V18H13V16"/>
+                                </svg>
+                            </div>
+                            <div class="value-text">
+                                <h4>Excellence</h4>
+                                <p>Striving for the highest standards in everything we do</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z"/>
+                                </svg>
+                            </div>
+                            <div class="value-text">
+                                <h4>Integrity</h4>
+                                <p>Building character through honesty and moral values</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M16,13C15.71,13 15.38,13 15.03,13.05C16.19,13.89 17,15 17,16.5V19H23V16.5C23,14.17 18.33,13 16,13M8,13C5.67,13 1,14.17 1,16.5V19H15V16.5C15,14.17 10.33,13 8,13M8,11A3,3 0 0,0 11,8A3,3 0 0,0 8,5A3,3 0 0,0 5,8A3,3 0 0,0 8,11M16,11A3,3 0 0,0 19,8A3,3 0 0,0 16,5A3,3 0 0,0 13,8A3,3 0 0,0 16,11Z"/>
+                                </svg>
+                            </div>
+                            <div class="value-text">
+                                <h4>Community</h4>
+                                <p>Fostering collaboration and mutual support</p>
+                            </div>
+                        </div>
+                        <div class="value-item">
+                            <div class="value-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z"/>
+                                </svg>
+                            </div>
+                            <div class="value-text">
+                                <h4>Innovation</h4>
+                                <p>Embracing creative approaches to learning</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-
-            <div class="photo-card">
-                <svg width="100%" height="100%" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Football field scene -->
-                    <rect fill="#228B22" width="400" height="400"/>
-                    <rect fill="#90EE90" x="0" y="0" width="400" height="200" opacity="0.3"/>
-                    <line x1="200" y1="0" x2="200" y2="400" stroke="white" stroke-width="3"/>
-                    <circle cx="200" cy="200" r="50" fill="none" stroke="white" stroke-width="3"/>
-                    <!-- Goal posts -->
-                    <rect fill="white" x="10" y="150" width="15" height="100"/>
-                    <rect fill="white" x="375" y="150" width="15" height="100"/>
-                    <!-- Players in red uniforms playing football -->
-                    <circle cx="120" cy="180" r="20" fill="#8B0000"/>
-                    <rect x="110" y="200" width="20" height="35" fill="#8B0000" rx="3"/>
-                    <rect x="108" y="235" width="24" height="30" fill="#505050" rx="3"/>
-                    <circle cx="200" cy="210" r="15" fill="#FFD700"/>
-                    <circle cx="280" cy="190" r="20" fill="#8B0000"/>
-                    <rect x="270" y="210" width="20" height="35" fill="#8B0000" rx="3"/>
-                    <rect x="268" y="245" width="24" height="30" fill="#505050" rx="3"/>
-                    <circle cx="320" cy="250" r="20" fill="#8B0000"/>
-                    <rect x="310" y="270" width="20" height="35" fill="#8B0000" rx="3"/>
-                    <rect x="308" y="305" width="24" height="30" fill="#505050" rx="3"/>
-                </svg>
-                <div class="photo-overlay">
-                    <h3>Football Excellence</h3>
-                    <p>Building teamwork and sportsmanship</p>
-                </div>
-            </div>
-
-            <div class="photo-card">
-                <svg width="100%" height="100%" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Chess club scene -->
-                    <rect fill="#D4A574" width="400" height="400"/>
-                    <rect fill="#8B6F47" y="320" width="400" height="80"/>
-                    <!-- Table -->
-                    <rect fill="#654321" x="80" y="200" width="240" height="120" rx="5"/>
-                    <!-- Chessboard pattern -->
-                    <g transform="translate(130, 220)">
-                        <rect fill="white" x="0" y="0" width="20" height="20"/>
-                        <rect fill="#2C2C2C" x="20" y="0" width="20" height="20"/>
-                        <rect fill="white" x="40" y="0" width="20" height="20"/>
-                        <rect fill="#2C2C2C" x="60" y="0" width="20" height="20"/>
-                        <rect fill="#2C2C2C" x="0" y="20" width="20" height="20"/>
-                        <rect fill="white" x="20" y="20" width="20" height="20"/>
-                        <rect fill="#2C2C2C" x="40" y="20" width="20" height="20"/>
-                        <rect fill="white" x="60" y="20" width="20" height="20"/>
-                        <rect fill="white" x="0" y="40" width="20" height="20"/>
-                        <rect fill="#2C2C2C" x="20" y="40" width="20" height="20"/>
-                        <rect fill="white" x="40" y="40" width="20" height="20"/>
-                        <rect fill="#2C2C2C" x="60" y="40" width="20" height="20"/>
-                        <rect fill="#2C2C2C" x="0" y="60" width="20" height="20"/>
-                        <rect fill="white" x="20" y="60" width="20" height="20"/>
-                        <rect fill="#2C2C2C" x="40" y="60" width="20" height="20"/>
-                        <rect fill="white" x="60" y="60" width="20" height="20"/>
-                    </g>
-                    <!-- Students playing chess in uniforms -->
-                    <circle cx="100" cy="180" r="25" fill="#8B0000"/>
-                    <rect x="85" y="205" width="30" height="40" fill="#8B0000" rx="5"/>
-                    <circle cx="300" cy="180" r="25" fill="#8B0000"/>
-                    <rect x="285" y="205" width="30" height="40" fill="#8B0000" rx="5"/>
-                </svg>
-                <div class="photo-overlay">
-                    <h3>Chess Club</h3>
-                    <p>Developing strategic thinking and focus</p>
-                </div>
-            </div>
-
-            <div class="photo-card">
-                <svg width="100%" height="100%" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Assembly/Parade ground -->
-                    <rect fill="#87CEEB" width="400" height="200"/>
-                    <circle cx="350" cy="50" r="40" fill="#FFD700" opacity="0.8"/>
-                    <rect fill="#8B6F47" y="200" width="400" height="200"/>
-                    <!-- Students in formation with red uniforms and grey shorts -->
-                    <!-- Row 1 -->
-                    <g transform="translate(50, 250)">
-                        <circle r="18" fill="#8B0000"/>
-                        <rect x="-12" y="18" width="24" height="28" fill="#8B0000" rx="3"/>
-                        <rect x="-14" y="46" width="28" height="25" fill="#505050" rx="3"/>
-                    </g>
-                    <g transform="translate(120, 250)">
-                        <circle r="18" fill="#8B0000"/>
-                        <path d="M-12 18 L12 18 L12 48 L-12 48 Z" fill="#4169E1" opacity="0.8"/>
-                        <rect x="-10" y="20" width="5" height="26" fill="#505050"/>
-                        <rect x="5" y="20" width="5" height="26" fill="#505050"/>
-                    </g>
-                    <g transform="translate(190, 250)">
-                        <circle r="18" fill="#8B0000"/>
-                        <rect x="-12" y="18" width="24" height="28" fill="#8B0000" rx="3"/>
-                        <rect x="-14" y="46" width="28" height="25" fill="#505050" rx="3"/>
-                    </g>
-                    <g transform="translate(260, 250)">
-                        <circle r="18" fill="#8B0000"/>
-                        <path d="M-12 18 L12 18 L12 48 L-12 48 Z" fill="#4169E1" opacity="0.8"/>
-                        <rect x="-10" y="20" width="5" height="26" fill="#505050"/>
-                        <rect x="5" y="20" width="5" height="26" fill="#505050"/>
-                    </g>
-                    <g transform="translate(330, 250)">
-                        <circle r="18" fill="#8B0000"/>
-                        <rect x="-12" y="18" width="24" height="28" fill="#8B0000" rx="3"/>
-                        <rect x="-14" y="46" width="28" height="25" fill="#505050" rx="3"/>
-                    </g>
-                    <!-- Row 2 -->
-                    <g transform="translate(85, 330)">
-                        <circle r="18" fill="#8B0000"/>
-                        <rect x="-12" y="18" width="24" height="28" fill="#8B0000" rx="3"/>
-                        <rect x="-14" y="46" width="28" height="25" fill="#505050" rx="3"/>
-                    </g>
-                    <g transform="translate(155, 330)">
-                        <circle r="18" fill="#8B0000"/>
-                        <path d="M-12 18 L12 18 L12 48 L-12 48 Z" fill="#4169E1" opacity="0.8"/>
-                        <rect x="-10" y="20" width="5" height="26" fill="#505050"/>
-                        <rect x="5" y="20" width="5" height="26" fill="#505050"/>
-                    </g>
-                    <g transform="translate(225, 330)">
-                        <circle r="18" fill="#8B0000"/>
-                        <rect x="-12" y="18" width="24" height="28" fill="#8B0000" rx="3"/>
-                        <rect x="-14" y="46" width="28" height="25" fill="#505050" rx="3"/>
-                    </g>
-                    <g transform="translate(295, 330)">
-                        <circle r="18" fill="#8B0000"/>
-                        <path d="M-12 18 L12 18 L12 48 L-12 48 Z" fill="#4169E1" opacity="0.8"/>
-                        <rect x="-10" y="20" width="5" height="26" fill="#505050"/>
-                        <rect x="5" y="20" width="5" height="26" fill="#505050"/>
-                    </g>
-                </svg>
-                <div class="photo-overlay">
-                    <h3>School Assembly</h3>
-                    <p>Discipline and unity in action</p>
-                </div>
-            </div>
-        </div>
-
-        <div class="about-grid" style="margin-top: 4rem;">
-            <div class="about-card">
-                <h3><span class="icon">⚽</span> Sports & Athletics</h3>
-                <p>Football, volleyball, athletics, and traditional games that build teamwork, discipline, and physical fitness.</p>
-            </div>
-            <div class="about-card">
-                <h3><span class="icon">🎨</span> Arts & Creativity</h3>
-                <p>Music, drama, visual arts, and cultural performances celebrating Kenyan heritage and creative expression.</p>
-            </div>
-            <div class="about-card">
-                <h3><span class="icon">🤝</span> Leadership & Service</h3>
-                <p>Student councils, mentorship programs, and community service projects developing servant leadership.</p>
-            </div>
-            <div class="about-card">
-                <h3><span class="icon">🌍</span> Clubs & Societies</h3>
-                <p>Debate, science club, environmental club, and Christian Union fostering diverse interests and talents.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Facilities -->
-    <section id="facilities" style="background: var(--warm-white);">
-        <div class="section-title">
-            <h2>World-Class Facilities</h2>
-            <p class="subtitle">A safe, clean, and inspiring learning environment</p>
-        </div>
-        <div class="facilities-grid">
-            <div class="facility-card">
-                <div class="facility-image">🏫</div>
-                <div class="facility-content">
-                    <h3>Modern Classrooms</h3>
-                    <p>Bright, spacious, and well-ventilated learning spaces equipped with learning resources and visual aids.</p>
-                </div>
-            </div>
-            <div class="facility-card">
-                <div class="facility-image">📚</div>
-                <div class="facility-content">
-                    <h3>Well-Stocked Library</h3>
-                    <p>Extensive collection of books, reference materials, and reading programs to cultivate a love for learning.</p>
-                </div>
-            </div>
-            <div class="facility-card">
-                <div class="facility-image">💻</div>
-                <div class="facility-content">
-                    <h3>ICT Laboratory</h3>
-                    <p>Computer lab with internet access, preparing students for the digital age with hands-on technology training.</p>
-                </div>
-            </div>
-            <div class="facility-card">
-                <div class="facility-image">🌳</div>
-                <div class="facility-content">
-                    <h3>Safe Playground</h3>
-                    <p>Secure outdoor spaces for sports, play, and physical education in a natural, green environment.</p>
-                </div>
-            </div>
-            <div class="facility-card">
-                <div class="facility-image">🔬</div>
-                <div class="facility-content">
-                    <h3>Science Corner</h3>
-                    <p>Hands-on science experiments and demonstrations sparking curiosity and scientific thinking.</p>
-            </div>
-            </div>
-            <div class="facility-card">
-                <div class="facility-image">🍽️</div>
-                <div class="facility-content">
-                    <h3>Clean Dining Hall</h3>
-                    <p>Hygienic facilities providing nutritious meals that fuel both body and mind for optimal learning.</p>
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=800&q=90" alt="Students in Classroom" style="width: 100%; border-radius: 25px; box-shadow: var(--shadow-lg);">
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Why Choose -->
-    <section class="why-choose">
-        <div class="section-title">
-            <h2>Why Choose Baraka Academy</h2>
-            <p class="subtitle">What sets us apart as Baringo County's premier primary school</p>
-        </div>
-        <div class="benefits-grid">
-            <div class="benefit-item">
-                <div class="benefit-icon">🏆</div>
-                <h3>Academic Excellence</h3>
-                <p>Top performance in national assessments year after year</p>
+    <!-- Programs Section -->
+    <section class="programs" id="programs">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">Our Programs</div>
+                <h2>Comprehensive Learning Experience</h2>
+                <p>From academics to character development, we offer a well-rounded education.</p>
             </div>
-            <div class="benefit-item">
-                <div class="benefit-icon">✝️</div>
-                <h3>Christian Values</h3>
-                <p>Faith-based education nurturing moral and spiritual growth</p>
-            </div>
-            <div class="benefit-item">
-                <div class="benefit-icon">🛡️</div>
-                <h3>Safe Environment</h3>
-                <p>Secure campus with trained staff and comprehensive child protection</p>
-            </div>
-            <div class="benefit-item">
-                <div class="benefit-icon">💰</div>
-                <h3>Affordable Fees</h3>
-                <p>Quality education accessible to families across Baringo County</p>
-            </div>
-            <div class="benefit-item">
-                <div class="benefit-icon">🌱</div>
-                <h3>Holistic Development</h3>
-                <p>Nurturing mind, body, and spirit for complete growth</p>
-            </div>
-            <div class="benefit-item">
-                <div class="benefit-icon">🤝</div>
-                <h3>Community Focus</h3>
-                <p>Strong partnerships with parents and the local community</p>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,3L1,9L12,15L21,10.09V17H23V9M5,13.18V17.18L12,21L19,17.18V13.18L12,17L5,13.18Z"/>
+                        </svg>
+                    </div>
+                    <h3>Academic Excellence</h3>
+                    <p>Rigorous curriculum covering Mathematics, Sciences, Languages, and Social Studies with qualified teachers.</p>
+                    <a href="#" class="learn-more">
+                        Learn More
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17,10.5V7A1,1 0 0,0 16,6H4A1,1 0 0,0 3,7V17A1,1 0 0,0 4,18H16A1,1 0 0,0 17,17V13.5L21,17.5V6.5L17,10.5Z"/>
+                        </svg>
+                    </div>
+                    <h3>Arts & Culture</h3>
+                    <p>Music, drama, traditional dances, and creative arts programs that celebrate our rich cultural heritage.</p>
+                    <a href="#" class="learn-more">
+                        Learn More
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M13,3A9,9 0 0,0 4,12H1L4.89,15.89L4.96,16.03L9,12H6A7,7 0 0,1 13,5A7,7 0 0,1 20,12A7,7 0 0,1 13,19C11.07,19 9.32,18.21 8.06,16.94L6.64,18.36C8.27,19.99 10.51,21 13,21A9,9 0 0,0 22,12A9,9 0 0,0 13,3Z"/>
+                        </svg>
+                    </div>
+                    <h3>Sports & Fitness</h3>
+                    <p>Athletics, football, netball, and other sports to develop physical fitness and teamwork skills.</p>
+                    <a href="#" class="learn-more">
+                        Learn More
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M17,18C15.89,18 15,18.89 15,20A2,2 0 0,0 17,22A2,2 0 0,0 19,20C19,18.89 18.1,18 17,18M1,2V4H3L6.6,11.59L5.24,14.04C5.09,14.32 5,14.65 5,15A2,2 0 0,0 7,17H19V15H7.42A0.25,0.25 0 0,1 7.17,14.75C7.17,14.7 7.18,14.66 7.2,14.63L8.1,13H15.55C16.3,13 16.96,12.58 17.3,11.97L20.88,5.5C20.95,5.34 21,5.17 21,5A1,1 0 0,0 20,4H5.21L4.27,2M7,18C5.89,18 5,18.89 5,20A2,2 0 0,0 7,22A2,2 0 0,0 9,20C9,18.89 8.1,18 7,18Z"/>
+                        </svg>
+                    </div>
+                    <h3>Life Skills</h3>
+                    <p>Practical skills including agriculture, ICT, entrepreneurship, and financial literacy for real-world success.</p>
+                    <a href="#" class="learn-more">
+                        Learn More
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z"/>
+                        </svg>
+                    </div>
+                    <h3>Character Building</h3>
+                    <p>Faith-based values education, mentorship programs, and moral guidance rooted in Christian principles.</p>
+                    <a href="#" class="learn-more">
+                        Learn More
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/>
+                        </svg>
+                    </a>
+                </div>
+                <div class="program-card">
+                    <div class="program-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12,1L3,5V11C3,16.55 6.84,21.74 12,23C17.16,21.74 21,16.55 21,11V5L12,1Z"/>
+                        </svg>
+                    </div>
+                    <h3>Safety & Care</h3>
+                    <p>Secure environment, nutritious meals, health services, and pastoral care for every child's wellbeing.</p>
+                    <a href="#" class="learn-more">
+                        Learn More
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Testimonials -->
-    <section id="testimonials">
-        <div class="section-title">
-            <h2>What Parents & Students Say</h2>
-            <p class="subtitle">Hear from our Baraka Academy family</p>
-        </div>
-        <div class="testimonial-slider">
-            <div class="testimonial-card">
-                <p class="testimonial-text">Baraka Academy has transformed my daughter's life. The teachers genuinely care, and the Christian foundation has shaped her character beautifully. She's confident, disciplined, and loves learning.</p>
-                <p class="testimonial-author">Grace Chebet</p>
-                <p class="testimonial-role">Parent, Grade 5</p>
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Happy Students</div>
             </div>
-            <div class="testimonial-card">
-                <p class="testimonial-text">As a parent, I've seen remarkable academic progress and character development. The small class sizes mean my son gets individual attention. Baraka Academy is truly worth every shilling.</p>
-                <p class="testimonial-author">Joseph Kiprop</p>
-                <p class="testimonial-role">Parent, Grade 3</p>
+            <div class="stat-item">
+                <div class="stat-number">25+</div>
+                <div class="stat-label">Dedicated Teachers</div>
             </div>
-            <div class="testimonial-card">
-                <p class="testimonial-text">I love my school! The teachers are kind, I have many friends, and I enjoy science club. Baraka Academy makes learning fun and I'm proud to be here.</p>
-                <p class="testimonial-author">Faith Jeptoo</p>
-                <p class="testimonial-role">Student, Grade 6</p>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Years of Excellence</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Success Rate</div>
             </div>
         </div>
     </section>
 
-    <!-- CTA Section -->
-    <section class="cta-section" id="enroll">
-        <div class="cta-content">
-            <h2>Give Your Child the Gift of Excellence</h2>
-            <p>Join Baraka Academy and watch your child soar high. Admissions are now open for the new academic year.</p>
-            <div class="hero-buttons">
-                <a href="#contact" class="btn-primary">Enroll Now</a>
-                <a href="#contact" class="btn-secondary">Schedule a Visit</a>
+    <!-- Gallery Section -->
+    <section class="gallery" id="gallery">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">Gallery</div>
+                <h2>Life at Baraka Academy</h2>
+                <p>Explore the vibrant moments and memorable experiences at our school.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item gallery-large">
+                    <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=800&q=90" alt="Happy African Students">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=400&q=90" alt="Children Learning">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1497375628887-7b89f85a8ef5?w=400&q=90" alt="Classroom Activities">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=400&q=90" alt="Students Working">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1594608661623-aa0bd81a8d38?w=400&q=90" alt="School Sports">
+                </div>
+                <div class="gallery-item gallery-large">
+                    <img src="https://images.unsplash.com/photo-1544717684-71097fa809d0?w=800&q=90" alt="Creative Arts">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1491841550275-ad7854e35ca6?w=400&q=90" alt="Music Class">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials" id="testimonials">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">Testimonials</div>
+                <h2>What Parents Say About Us</h2>
+                <p>Real stories from our community members.</p>
+            </div>
+            <div class="testimonials-slider">
+                <div class="testimonial-card">
+                    <div class="quote-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M14,17H17L19,13V7H13V13H16M6,17H9L11,13V7H5V13H8L6,17Z"/>
+                        </svg>
+                    </div>
+                    <p class="testimonial-text">"Baraka Academy has transformed my children's lives. The combination of excellent academics and strong moral values makes it the best school in Baringo County. I'm grateful for the dedicated teachers who truly care about each child's success."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar"></div>
+                        <div class="author-info">
+                            <h4>Mary Chepkoech</h4>
+                            <p>Parent - Grade 6</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="section-container">
+            <div class="section-header">
+                <div class="section-badge">Contact Us</div>
+                <h2>Get In Touch</h2>
+                <p>We'd love to hear from you. Reach out for admissions or any inquiries.</p>
+            </div>
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h3>Visit Us Today</h3>
+                    <p>Come experience the Baraka Academy difference. Our doors are always open for parents interested in quality education for their children.</p>
+                    
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Location</h4>
+                                <p>Kasiryo, Baringo County, Kenya</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M6.62,10.79C8.06,13.62 10.38,15.94 13.21,17.38L15.41,15.18C15.69,14.9 16.08,14.82 16.43,14.93C17.55,15.3 18.75,15.5 20,15.5A1,1 0 0,1 21,16.5V20A1,1 0 0,1 20,21A17,17 0 0,1 3,4A1,1 0 0,1 4,3H7.5A1,1 0 0,1 8.5,4C8.5,5.25 8.7,6.45 9.07,7.57C9.18,7.92 9.1,8.31 8.82,8.59L6.62,10.79Z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Phone</h4>
+                                <p>+254 XXX XXX XXX</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M20,8L12,13L4,8V6L12,11L20,6M20,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V6C22,4.89 21.1,4 20,4Z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>Email</h4>
+                                <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="ed84838b82ad8f8c9f8c868c8c8e8c89888094c38c8ec38688">[email&#160;protected]</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z"/>
+                                </svg>
+                            </div>
+                            <div class="contact-item-text">
+                                <h4>School Hours</h4>
+                                <p>Monday - Friday: 7:00 AM - 5:00 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <form onsubmit="handleSubmit(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" placeholder="Enter your name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <input type="email" placeholder="Enter your email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" placeholder="Enter your phone">
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea placeholder="Tell us about your inquiry or questions..." required></textarea>
+                        </div>
+                        <button type="submit" class="submit-btn">Send Message</button>
+                    </form>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer id="contact">
-        <div class="footer-content">
-            <div class="footer-section">
-                <h3>Baraka Academy</h3>
-                <p>Soaring High in Education</p>
-                <p style="margin-top: 1rem;">Empowering young minds in Baringo County through excellence, faith, and holistic development.</p>
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-about">
+                <h3>Baraka Academy Kasiryo</h3>
+                <p>Empowering young minds to soar high through quality education, strong values, and unwavering faith. Join us in shaping the future leaders of Kenya.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5,3H19A2,2 0 0,1 21,5V19A2,2 0 0,1 19,21H5A2,2 0 0,1 3,19V5A2,2 0 0,1 5,3M18,5H15.5A3.5,3.5 0 0,0 12,8.5V11H10V14H12V21H15V14H18V11H15V9A1,1 0 0,1 16,8H18V5Z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M22.46,6C21.69,6.35 20.86,6.58 20,6.69C20.88,6.16 21.56,5.32 21.88,4.31C21.05,4.81 20.13,5.16 19.16,5.36C18.37,4.5 17.26,4 16,4C13.65,4 11.73,5.92 11.73,8.29C11.73,8.63 11.77,8.96 11.84,9.27C8.28,9.09 5.11,7.38 3,4.79C2.63,5.42 2.42,6.16 2.42,6.94C2.42,8.43 3.17,9.75 4.33,10.5C3.62,10.5 2.96,10.3 2.38,10C2.38,10 2.38,10 2.38,10.03C2.38,12.11 3.86,13.85 5.82,14.24C5.46,14.34 5.08,14.39 4.69,14.39C4.42,14.39 4.15,14.36 3.89,14.31C4.43,16 6,17.26 7.89,17.29C6.43,18.45 4.58,19.13 2.56,19.13C2.22,19.13 1.88,19.11 1.54,19.07C3.44,20.29 5.70,21 8.12,21C16,21 20.33,14.46 20.33,8.79C20.33,8.6 20.33,8.42 20.32,8.23C21.16,7.63 21.88,6.87 22.46,6Z"/>
+                        </svg>
+                    </a>
+                    <a href="#" class="social-link">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M10,15L15.19,12L10,9V15M21.56,7.17C21.69,7.64 21.78,8.27 21.84,9.07C21.91,9.87 21.94,10.56 21.94,11.16L22,12C22,14.19 21.84,15.8 21.56,16.83C21.31,17.73 20.73,18.31 19.83,18.56C19.36,18.69 18.5,18.78 17.18,18.84C15.88,18.91 14.69,18.94 13.59,18.94L12,19C7.81,19 5.2,18.84 4.17,18.56C3.27,18.31 2.69,17.73 2.44,16.83C2.31,16.36 2.22,15.73 2.16,14.93C2.09,14.13 2.06,13.44 2.06,12.84L2,12C2,9.81 2.16,8.2 2.44,7.17C2.69,6.27 3.27,5.69 4.17,5.44C4.64,5.31 5.5,5.22 6.82,5.16C8.12,5.09 9.31,5.06 10.41,5.06L12,5C16.19,5 18.8,5.16 19.83,5.44C20.73,5.69 21.31,6.27 21.56,7.17Z"/>
+                        </svg>
+                    </a>
+                </div>
             </div>
-            <div class="footer-section">
-                <h3>Quick Links</h3>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
                 <ul>
                     <li><a href="#about">About Us</a></li>
-                    <li><a href="#academics">Academics</a></li>
-                    <li><a href="#life">Student Life</a></li>
-                    <li><a href="#facilities">Facilities
+                    <li><a href="#programs">Programs</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Admissions</a></li>
+                    <li><a href="#">Fee Structure</a></li>
+                    <li><a href="#">Academic Calendar</a></li>
+                    <li><a href="#">Parent Portal</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#contact">Contact Us</a></li>
+                    <li><a href="#">FAQs</a></li>
+                    <li><a href="#">Support Center</a></li>
+                    <li><a href="#">Careers</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Baraka Academy Kasiryo. All rights reserved. | Designed with ❤️ for Excellence</p>
+        </div>
+    </footer>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const navLinks = document.querySelector('.nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Form Submission
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        }
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe elements for animation
+        document.querySelectorAll('.program-card, .stat-item, .gallery-item, .value-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(20px)';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

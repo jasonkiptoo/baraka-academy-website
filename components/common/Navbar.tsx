@@ -37,15 +37,7 @@ export default function Navbar() {
         <div className="flex justify-between items-center h-16 sm:h-20">
           {/* Logo */}
           <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-            <svg
-              className="w-10 h-10 sm:w-12 sm:h-12 fill-yellow-600"
-              viewBox="0 0 100 100"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path d="M50 10 L65 30 Q70 35 75 40 L80 50 Q85 55 80 60 L70 70 Q65 75 60 70 L55 65 L50 85 L45 65 L40 70 Q35 75 30 70 L20 60 Q15 55 20 50 L25 40 Q30 35 35 30 Z" />
-              <circle cx="45" cy="25" r="2" fill="white" />
-              <circle cx="55" cy="25" r="2" fill="white" />
-            </svg>
+           <img src="/images/logo.png" alt="Baraka Academy Logo" className="h-10 w-10 sm:h-10 sm:w-10 object-contain" />
             <span className="text-lg sm:text-2xl font-bold text-red-800 hidden sm:inline">
               Baraka Academy
             </span>
@@ -74,9 +66,9 @@ export default function Navbar() {
           <a
             href="#enroll"
             onClick={() => setMobileMenuOpen(false)}
-            className="hidden md:inline-flex items-center justify-center relative bg-gradient-to-br from-yellow-400 via-yellow-500 to-amber-600 text-red-900 font-bold px-4 sm:px-6 lg:px-8 py-2 sm:py-3 rounded-full text-sm sm:text-base transition-all duration-300 hover:from-yellow-500 hover:via-yellow-600 hover:to-amber-700 hover:shadow-[0_12px_30px_rgba(212,165,116,0.45)] shadow-[0_8px_20px_rgba(212,165,116,0.35)] flex-shrink-0 hover:scale-105 hover:-translate-y-0.5 active:scale-95 before:absolute before:inset-0 before:rounded-full before:bg-white before:opacity-0 hover:before:opacity-15 before:transition-opacity before:duration-300"
+            className="hidden md:inline-flex items-center justify-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-red-800 font-bold px-4 sm:px-6 lg:px-8 py-2 sm:py-3 rounded-full text-sm sm:text-base transition-all duration-300 hover:from-yellow-600 hover:to-yellow-700 hover:shadow-xl shadow-lg shadow-yellow-500/40 flex-shrink-0 hover:-translate-y-1 active:translate-y-0"
           >
-            <span className="relative z-10">Enroll Now</span>
+            Enroll Now
           </a>
 
           {/* Mobile Menu Button */}
@@ -129,9 +121,9 @@ export default function Navbar() {
             <a
               href="#enroll"
               onClick={() => setMobileMenuOpen(false)}
-              className="block mx-4 mt-4 relative bg-gradient-to-br from-yellow-400 via-yellow-500 to-amber-600 text-red-900 font-bold px-4 py-3 rounded-full text-center transition-all duration-300 hover:from-yellow-500 hover:via-yellow-600 hover:to-amber-700 hover:shadow-[0_12px_30px_rgba(212,165,116,0.45)] shadow-[0_8px_20px_rgba(212,165,116,0.35)] hover:scale-105 hover:-translate-y-0.5 active:scale-95 before:absolute before:inset-0 before:rounded-full before:bg-white before:opacity-0 hover:before:opacity-15 before:transition-opacity before:duration-300"
+              className="block mx-4 mt-4 bg-gradient-to-r from-red-800 to-red-900 text-white px-4 py-3 rounded-full font-semibold text-center transition-all duration-300 hover:shadow-lg shadow-lg shadow-red-900/30"
             >
-              <span className="relative z-10">Enroll Now</span>
+              Enroll Now
             </a>
           </div>
         )}

@@ -22,7 +22,7 @@ export default function Home() {
   };
 
   return (
-    <main className="pt-16 sm:pt-20">
+    <main className="pt-16sm:pt-20">
       <Navbar />
       <Hero {...heroData} />
       <About />
